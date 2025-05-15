@@ -1,0 +1,35 @@
+fr:
+  hello: "Bonjour le monde"
+  layouts:
+    header:
+      title: "Bienvenue"
+      home: "Accueil"
+      help: "Aide"
+      about: "À propos"
+      contact: "Contact"
+      sign_in: "Connexion"
+      sign_out: "Déconnexion"
+      sign_up: "Inscription"
+  sessions:
+    new:
+      signin: "Connexion à votre compte"
+      email: "Adresse e-mail"
+      password: "Mot de passe"
+      submit: "Connexion"
+  users:
+    new:
+      title: "Créer un compte"
+      name: "Nom"
+      email: "E-mail"
+      password: "Mot de passe"
+      password_confirmation: "Confirmation du mot de passe"
+      submit: "Créer un compte"
+  shared:
+    footer:
+      copyright: "© %{year} MyApp. Tous droits réservés."
+  work:
+    index:
+      def_select_theme: "Sélectionner un thème"
+  errors:
+    messages:
+      invalid: "Identifiants invalides"

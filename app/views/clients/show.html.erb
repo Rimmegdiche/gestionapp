@@ -1,0 +1,9 @@
+<div class="container mt-5">
+  <h1>Client Details</h1>
+
+  <p><strong>Name:</strong> <%= @client.name %></p>
+  <p><strong>Email:</strong> <%= @client.email %></p>
+
+  <%= link_to 'Edit', edit_client_path(@client), class: "btn btn-warning me-2" %>
+  <%= link_to 'Back to Clients', clients_path, class: "btn btn-secondary" %>
+</div>

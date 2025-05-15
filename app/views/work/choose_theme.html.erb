@@ -1,0 +1,10 @@
+<h1 class="text-center mt-5">Choose a theme</h1>
+
+<div class="d-flex justify-content-center mt-3">
+  <%= form_with url: display_theme_path, method: :post, local: true do %>
+    <div class="mb-3">
+      <%= select_tag :theme, options_for_select(@themes.unshift("-----")), class: "form-select" %>
+    </div>
+    <%= submit_tag "Select", class: "btn btn-primary" %>
+  <% end %>
+</div>

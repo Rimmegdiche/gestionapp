@@ -1,0 +1,35 @@
+ru:
+  hello: "Привет, мир"
+  layouts:
+    header:
+      title: "Добро пожаловать"
+      home: "Главная"
+      help: "Помощь"
+      about: "О нас"
+      contact: "Контакты"
+      sign_in: "Войти"
+      sign_out: "Выйти"
+      sign_up: "Регистрация"
+  sessions:
+    new:
+      signin: "Вход в аккаунт"
+      email: "Электронная почта"
+      password: "Пароль"
+      submit: "Войти"
+  users:
+    new:
+      title: "Создать аккаунт"
+      name: "Имя"
+      email: "Эл. почта"
+      password: "Пароль"
+      password_confirmation: "Подтвердите пароль"
+      submit: "Создать"
+  shared:
+    footer:
+      copyright: "© %{year} MyApp. Все права защищены."
+  work:
+    index:
+      def_select_theme: "Выберите тему"
+  errors:
+    messages:
+      invalid: "Неверные учетные данные"

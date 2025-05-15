@@ -1,0 +1,16 @@
+class FixUserTableForCustomAuth < ActiveRecord::Migration[8.0]
+  def change
+    # ✅ Supprimer champs Devise
+    remove_column :users, :encrypted_password, :string
+    remove_column :users, :reset_password_token, :string
+    remove_column :users, :reset_password_sent_at, :datetime
+    remove_column :users, :remember_created_at, :datetime
+    remove_column :users, :provider, :string
+    remove_column :users, :uid, :string
+
+    # ✅ Ajouter les champs nécessaires
+    add_column :users, :password_digest, :string
+    add_column :users, :remember_token, :string
+    add_index :users, :remember_token
+  end
+end

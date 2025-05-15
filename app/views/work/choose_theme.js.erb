@@ -1,0 +1,18 @@
+// Masquer les éléments inutiles
+$('.image .image_display .image_diag').css({"display": "none"});
+$('.img-left-side').css({"display": "none"});
+$('.img-right-side').css({"display": "none"});
+
+// Gérer le clic en dehors de la sélection
+$(document).click(function(e){
+  if($(e.target).is(".select_theme") || $(e.target).closest(".select_theme").length) {
+    console.log("🟢 Clic dans la zone de sélection");
+  } else {
+    console.log("🔴 Clic en dehors");
+    $('.form_select').css({"display": "none"});
+    $('.select_theme').html("<%= j render 'work/button_theme_select' %>");
+  }
+});
+
+// Afficher la liste déroulante
+$('.select_theme').html("<%= j render 'work/choose_theme_from_arr' %>");

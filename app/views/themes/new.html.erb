@@ -1,0 +1,14 @@
+<% content_for :title, "New theme" %>
+
+<h1>New theme</h1>
+
+<%= render "form", theme: @theme %>
+
+<br>
+
+<div>
+  <%= link_to "Back to themes", themes_path, class: "btn btn-secondary btn-sm" %>
+  <% if @theme.persisted? %>
+    <%= link_to 'Voir les coupes associées', theme_path(@theme), class: "btn btn-info btn-sm" %>
+  <% end %>
+</div>

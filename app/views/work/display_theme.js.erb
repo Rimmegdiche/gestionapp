@@ -1,0 +1,17 @@
+// Met à jour l'image
+$(".img-fluid").attr("src", data.file);
+$("h2").text(data.name);
+
+// Met à jour les infos
+$(".list-group-item:nth-child(1)").html("<strong>Image ID:</strong> " + data.image_id);
+$(".list-group-item:nth-child(2)").html("<strong>Valeur moyenne:</strong> " + data.common_ave_value);
+$(".list-group-item:nth-child(3)").html("<strong>Vous avez déjà évalué:</strong> " + (data.user_valued ? "Oui" : "Non"));
+$(".list-group-item:nth-child(4)").html("<strong>Votre évaluation:</strong> " + data.value);
+
+// Met à jour les champs cachés du formulaire
+$("input[name='image_id']").val(data.image_id);
+$("input[name='theme_id']").val(data.theme_id);
+
+// Met à jour l'index pour les prochains boutons
+$("form button[data-action='prev']").data("index", data.new_image_index);
+$("form button[data-action='next']").data("index", data.new_image_index);

@@ -1,0 +1,44 @@
+<%= form_with(model: @image, local: true, class: "needs-validation") do |form| %>
+
+  <div class="container mt-4">
+    <h1 class="mb-4 text-primary fw-bold">Edit Image</h1>
+
+    <% if @image.errors.any? %>
+      <div class="alert alert-danger">
+        <h4><%= pluralize(@image.errors.count, "error") %> prevented this image from being saved:</h4>
+        <ul>
+          <% @image.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label fw-semibold" %>
+      <%= form.text_field :name, class: "form-control", placeholder: "e.g. Haircut Style 1" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :file, "Image File Name", class: "form-label fw-semibold" %>
+      <%= form.text_field :file, class: "form-control", placeholder: "e.g. coupe5.jpg" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :ave_value, "Average Value", class: "form-label fw-semibold" %>
+      <%= form.number_field :ave_value, step: 0.1, class: "form-control", placeholder: "e.g. 75.5" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :theme_id, "Theme", class: "form-label fw-semibold" %>
+      <%= form.collection_select :theme_id, Theme.all, :id, :name, { prompt: "Select a theme" }, class: "form-select" %>
+    </div>
+
+    <div class="d-flex gap-3">
+      <%= form.submit "Update Image", class: "btn btn-success" %>
+      <%= link_to "Back to images", images_path, class: "btn btn-outline-secondary" %>
+      <%= link_to "Show this image", image_path(@image), class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+<% end %>

@@ -1,0 +1,25 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center">
+      <h4><%= t('sessions.new.signin') %></h4>
+    </div>
+
+    <div class="card-body">
+      <%= form_with url: signin_path, scope: :session, local: true do |f| %>
+        <div class="mb-3">
+          <%= f.label :email, t('sessions.new.email') %>
+          <%= f.email_field :email, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password, t('sessions.new.password') %>
+          <%= f.password_field :password, class: "form-control" %>
+        </div>
+
+        <div class="d-grid">
+          <%= f.submit t('sessions.new.submit'), class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<h1 class="mb-4">Image Ratings Chart</h1>
+
+<% if @chart_data.present? %>
+  <%= column_chart @chart_data, height: "400px", library: { title: { text: "Average Ratings per Image", x: -20 } } %>
+<% else %>
+  <p class="text-muted">No image has been rated yet.</p>
+<% end %>
+
+<%= link_to "← Back to Images", images_path, class: "btn btn-secondary mt-4" %>

@@ -1,0 +1,31 @@
+<%= form_with(model: [@image, value], local: true) do |form| %>
+  <% if value.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(value.errors.count, "error") %> prevented the rating:</h4>
+      <ul>
+        <% value.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :user_id, class: "form-label" %>
+    <%= form.number_field :user_id, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :image_id, class: "form-label" %>
+    <%= form.number_field :image_id, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :value, "Score (0 to 100)", class: "form-label" %>
+    <%= form.number_field :value, in: 0..100, class: "form-control", required: true %>
+  </div>
+
+  <div>
+    <%= form.submit "Save Rating", class: "btn btn-primary" %>
+  </div>
+<% end %>

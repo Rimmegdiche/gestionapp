@@ -1,0 +1,21 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Create a New Client</h3>
+        </div>
+
+        <div class="card-body">
+          <%= render 'form', client: @client %>
+        </div>
+
+        <div class="card-footer text-end">
+          <%= link_to 'Back to Clients', clients_path, class: "btn btn-secondary" %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg navbar-info bg-info shadow-sm">
+  <div class="container justify-content-center">
+
+    <!-- Nom du site -->
+    <%= link_to raw('<i class="fas fa-leaf me-2"></i> MyApp'), root_path, class: "navbar-brand fw-bold text-white" %>
+
+    <!-- Bouton burger responsive -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>  
+     
+    <!-- Menu -->
+ 
+
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item mx-2">
+          <%= link_to raw("<i class='fas fa-home me-1'></i> #{t('layouts.header.home')}"), root_path, class: "nav-link text-white" %>
+        </li>
+        <li class="nav-item mx-2">
+          <%= link_to raw("<i class='fas fa-question-circle me-1'></i> #{t('layouts.header.help')}"), main_help_path, class: "nav-link text-white" %>
+        </li>
+        <li class="nav-item mx-2">
+          <%= link_to raw("<i class='fas fa-info-circle me-1'></i> #{t('layouts.header.about')}"), main_about_path, class: "nav-link text-white" %>
+        </li>
+        <li class="nav-item mx-2">
+          <%= link_to raw("<i class='fas fa-envelope me-1'></i> #{t('layouts.header.contact')}"), main_contact_path, class: "nav-link text-white" %>
+        </li>
+
+        <% if signed_in? %>
+          <li class="nav-item mx-2">
+            <span class="nav-link text-white"><%= current_user.name %></span>
+          </li>
+          <li class="nav-item mx-2">
+            <%= link_to raw("<i class='fas fa-sign-out-alt me-1'></i> #{t('layouts.header.signout')}"), signout_path, method: :delete, class: "nav-link text-white" %>
+          </li>
+        <% else %>
+          <li class="nav-item mx-2">
+            <%= link_to raw("<i class='fas fa-user-plus me-1'></i> #{t('layouts.header.signup')}"), new_user_path, class: "nav-link text-white" %>
+          </li>
+          <li class="nav-item mx-2">
+            <%= link_to raw("<i class='fas fa-sign-in-alt me-1'></i> #{t('layouts.header.signin')}"), signin_path, class: "nav-link text-white" %>
+          </li>
+          <!-- Choix de la langue -->
+          <div class="ms-auto d-flex align-items-center">
+           <%= link_to "RU", url_for(locale: :ru), class: "nav-link text-white px-2" %>
+           <%= link_to "EN", url_for(locale: :en), class: "nav-link text-white px-2" %>
+          </div>
+
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

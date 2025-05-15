@@ -1,0 +1,34 @@
+<p class="text-success"><%= notice %></p>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="card-title"><%= @image.name %></h2>
+
+    <p><strong>Theme:</strong> <%= @image.theme&.name || "No theme" %></p>
+    <p><strong>Average Rating:</strong> <%= @image.ave_value || "No rating yet" %></p>
+
+    <div class="mb-3">
+      <%= image_tag(asset_path("pictures/#{@image.file}"), size: "400x300", class: "img-fluid rounded border") %>
+    </div>
+
+    <%= link_to 'Edit Image', edit_image_path(@image), class: 'btn btn-warning me-2' %>
+    <%= link_to 'Back to Images', images_path, class: 'btn btn-secondary' %>
+    <%= button_to "Delete this image", @image, method: :delete, data: { confirm: "Are you sure?" }, class: 'btn btn-danger mt-3' %>
+  </div>
+</div>
+<hr>
+
+<h3>Rate this hairstyle:</h3>
+
+<%= form_with(model: [@image, Value.new], local: true) do |form| %>
+  <div class="form-group">
+    <%= form.label :value, "Score (0 to 100)" %>
+    <%= form.number_field :value, in: 0..100, class: "form-control", required: true %>
+  </div>
+
+  <%= form.hidden_field :user_id, value: current_user.id %>
+
+  <div class="mt-2">
+    <%= form.submit "Submit rating", class: "btn btn-success" %>
+  </div>
+<% end %>

@@ -1,0 +1,20 @@
+.img-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #ccc;
+}
+
+.button__left.theme {
+  background-color: #0d6efd;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  margin-bottom: 1rem;
+}
